@@ -1,0 +1,15 @@
+import ray
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def index():
+    return "Hello, world!"
+
+@ray.serve.deployment
+def my_deployment():
+    return app
+
+if __name__ == "__main__":
+    ray.serve.run(my_deployment)
